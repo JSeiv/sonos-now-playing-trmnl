@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "id": "RINCON_GROUP_1",
+      "name": "Living Room",
+      "players": [
+        { "id": "RINCON_A", "name": "Sonos Roam" },
+        { "id": "RINCON_B", "name": "Kitchen" }
+      ]
+    },
+    {
+      "id": "RINCON_GROUP_2",
+      "name": "Bedroom",
+      "players": [
+        { "id": "RINCON_C", "name": "Bedroom" }
+      ]
+    }
+  ]
+}

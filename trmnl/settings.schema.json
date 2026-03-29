@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sonos Now Playing (TRMNL Private Plugin)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "speaker_name": {
+      "type": "string",
+      "title": "Speaker Name",
+      "default": "Sonos Roam",
+      "description": "Match this against player names in Sonos groups."
+    },
+    "idle_mode": {
+      "type": "string",
+      "title": "Idle Mode",
+      "enum": ["blank", "message"],
+      "default": "blank",
+      "description": "blank: nearly empty screen, message: show 'Nothing playing'."
+    },
+    "show_paused_badge": {
+      "type": "boolean",
+      "title": "Show Paused Badge",
+      "default": true
+    },
+    "household_id_or_name": {
+      "type": "string",
+      "title": "Household ID or Name (Optional)",
+      "default": "",
+      "description": "Needed when Sonos account has multiple households."
+    },
+    "show_group_badge": {
+      "type": "boolean",
+      "title": "Show Grouped Badge",
+      "default": true
+    },
+    "art_mode": {
+      "type": "string",
+      "title": "Art Mode",
+      "enum": ["grayscale", "color"],
+      "default": "grayscale"
+    },
+    "layout_mode": {
+      "type": "string",
+      "title": "Layout Mode",
+      "enum": ["auto", "standard", "compact"],
+      "default": "auto",
+      "description": "Prepare for future screen splits. auto switches card style by orientation classes."
+    }
+  },
+  "required": ["speaker_name", "idle_mode", "show_paused_badge"]
+}

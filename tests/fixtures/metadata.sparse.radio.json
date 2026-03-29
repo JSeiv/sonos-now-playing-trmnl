@@ -1,0 +1,12 @@
+{
+  "container": {
+    "name": "WNYC FM",
+    "service": {
+      "name": "TuneIn"
+    }
+  },
+  "streamInfo": {
+    "title": "Morning Edition",
+    "artist": "NPR"
+  }
+}

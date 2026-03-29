@@ -1,0 +1,68 @@
+{% comment %}
+Half Horizontal layout template (future-ready).
+Single zone now-playing card, v1-safe:
+- no progress bar
+- no elapsed/duration
+- no controls
+- no speaker label
+{% endcomment %}
+
+{% if is_idle_blank %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full"></div>
+</div>
+
+{% elsif is_error %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full flex flex--col flex--center text--center p--4">
+    <div class="title title--small mb--1">Sonos</div>
+    <div class="value value--small text--gray-50">{{ error_message }}</div>
+  </div>
+</div>
+
+{% elsif is_idle_message %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full flex flex--center p--4">
+    <div class="title title--small text--gray-50">Nothing playing</div>
+  </div>
+</div>
+
+{% elsif show_card %}
+<div class="layout h--full gap--none">
+  <div class="bg--gray-75 rounded--large w--full h--full flex flex--row flex--left gap--none overflow--hidden">
+    <div class="h--full aspect--1/1 bg--white">
+      {% if show_cover %}
+      <img src="{{ cover_url }}" class="h--full image-dither" alt="Album art">
+      {% else %}
+      <div class="w--full h--full bg--gray-25"></div>
+      {% endif %}
+    </div>
+
+    <div class="stretch p--4 flex flex--col">
+      <div class="w--full flex flex--top flex--row stretch mb--2">
+        <div class="stretch value--xsmall text--gray-50 uppercase">
+          {% if show_service %}{{ service }}{% else %}Sonos{% endif %}
+        </div>
+        <div class="value--xsmall flex flex--center-y gap--2">
+          {% if show_paused %}
+          <span class="label--small py--1 px--2 bg--white rounded--full">Paused</span>
+          {% endif %}
+          {% if is_grouped %}
+          <span class="label--small py--1 px--2 bg--white rounded--full">Grouped</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex flex--col stretch flex--center-y min-w--0">
+        <span class="title title--base w--full" data-clamp="2">{{ track }}</span>
+        {% if show_artist %}
+        <span class="title title--small w--full" data-clamp="1">{{ artist }}</span>
+        {% endif %}
+        {% if show_album %}
+        <span class="value value--xsmall w--full text--gray-50" data-clamp="1">{{ album }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

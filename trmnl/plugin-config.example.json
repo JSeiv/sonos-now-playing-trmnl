@@ -1,0 +1,20 @@
+{
+  "name": "Sonos Now Playing",
+  "visibility": "private",
+  "oauth": {
+    "authorization_url": "https://api.sonos.com/login/v3/oauth",
+    "token_url": "https://api.sonos.com/login/v3/oauth/access",
+    "scope": "playback-control-all",
+    "pkce": false
+  },
+  "polling": {
+    "method": "GET",
+    "headers": {
+      "Authorization": "Bearer {{ oauth_access_token }}",
+      "Accept": "application/json"
+    },
+    "note": "Exact polling object keys vary by TRMNL runtime. Keep this as a mapping guide."
+  },
+  "settings_schema_file": "trmnl/settings.schema.json",
+  "template_file": "trmnl/template.liquid"
+}

@@ -1,0 +1,127 @@
+{% comment %}
+Alternative TRMNL template prepared for future size variants.
+Uses reusable card templates:
+- standardCard: larger card for full/half layouts
+- compactCard: tighter card for portrait/smaller zones
+
+Current v1 still renders one now-playing zone only.
+No progress bar, no elapsed/duration, no controls.
+
+Expected keys:
+track, artist, album, cover_url, service, is_grouped, show_paused,
+is_error, is_idle_blank, is_idle_message, show_card, show_cover, show_artist, show_album, show_service,
+layout_mode (auto|standard|compact).
+{% endcomment %}
+
+{% template compactCard %}
+<div class="bg--gray-75 rounded--large p--3 flex flex--col w--full h--full">
+  <div class="w--full flex flex-center--y flex--row mb--2">
+    <div class="stretch value--xsmall text--gray-50 uppercase">
+      {% if show_service %}{{ service }}{% else %}Sonos{% endif %}
+    </div>
+    <div class="value--xsmall flex flex--center-y gap--2">
+      {% if show_paused %}
+      <span class="label--small py--1 px--2 bg--white rounded--full">Paused</span>
+      {% endif %}
+      {% if is_grouped %}
+      <span class="label--small py--1 px--2 bg--white rounded--full">Grouped</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="flex h--full gap--3 w--full">
+    <div class="w--[22cqw]">
+      <div class="h--auto w--full aspect--1/1 bg--white shadow rounded overflow--hidden">
+        {% if show_cover %}
+        <img src="{{ cover_url }}" class="w--full h--full image-dither" alt="Album art">
+        {% else %}
+        <div class="w--full h--full bg--gray-25"></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="flex flex--col stretch flex--center-y min-w--0">
+      <span class="title--small w--full mb--1" data-clamp="2">{{ track }}</span>
+      {% if show_artist %}
+      <span class="value--small w--full text--gray-25" data-clamp="1">{{ artist }}</span>
+      {% endif %}
+      {% if show_album %}
+      <span class="value--xsmall w--full text--gray-50" data-clamp="1">{{ album }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endtemplate %}
+
+{% template standardCard %}
+<div class="p--4 bg--gray-75 rounded--large flex flex--col w--full h--full">
+  <div class="w--full flex flex--row flex-center--y mb--3">
+    <div class="stretch value--xsmall text--gray-50 uppercase">
+      {% if show_service %}{{ service }}{% else %}Sonos{% endif %}
+    </div>
+    <div class="value--xsmall flex flex--center-y gap--2">
+      {% if show_paused %}
+      <span class="label--small py--1 px--2 bg--white rounded--full">Paused</span>
+      {% endif %}
+      {% if is_grouped %}
+      <span class="label--small py--1 px--2 bg--white rounded--full">Grouped</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="flex flex--row h--full gap--4 w--full">
+    <div class="w--52 lg:w--64 aspect--1/1 bg--white rounded shadow overflow--hidden">
+      {% if show_cover %}
+      <img src="{{ cover_url }}" class="w--full h--full image-dither" alt="Album art">
+      {% else %}
+      <div class="w--full h--full bg--gray-25"></div>
+      {% endif %}
+    </div>
+    <div class="flex flex--col stretch flex--center-y min-w--0">
+      <span class="title lg:title--large w--full mb--2" data-clamp="3">{{ track }}</span>
+      {% if show_artist %}
+      <span class="title--small w--full text--gray-25" data-clamp="1">{{ artist }}</span>
+      {% endif %}
+      {% if show_album %}
+      <span class="value--small w--full text--gray-50 mt--1" data-clamp="1">{{ album }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endtemplate %}
+
+{% if is_idle_blank %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full"></div>
+</div>
+
+{% elsif is_error %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full flex flex--col flex--center text--center p--5">
+    <div class="title title--small mb--2">Sonos</div>
+    <div class="value value--small text--gray-50">{{ error_message }}</div>
+  </div>
+</div>
+
+{% elsif is_idle_message %}
+<div class="layout h--full gap--none">
+  <div class="w--full h--full flex flex--center p--5">
+    <div class="title title--small text--gray-50">Nothing playing</div>
+  </div>
+</div>
+
+{% elsif show_card %}
+<div class="layout h--full gap--none">
+  {% if layout_mode == "compact" %}
+  {% render "compactCard" %}
+  {% elsif layout_mode == "standard" %}
+  {% render "standardCard" %}
+  {% else %}
+  <div class="portrait:hidden h--full">
+    {% render "standardCard" %}
+  </div>
+  <div class="hidden portrait:block h--full">
+    {% render "compactCard" %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,11 @@
+{
+  "name": "sonos-now-playing-trmnl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:offline": "node --test tests/sonos-now-playing.test.mjs",
+    "simulate:offline": "node scripts/simulate-trmnl-pinned-group.mjs",
+    "simulate:live": "node scripts/simulate-trmnl-pinned-group.mjs --live",
+    "fixtures:capture": "node scripts/capture-sonos-fixtures.mjs"
+  }
+}

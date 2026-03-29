@@ -1,0 +1,14 @@
+{
+  "currentItem": {
+    "name": "Everything In Its Right Place",
+    "track": {
+      "name": "Everything In Its Right Place",
+      "imageUrl": "https://image.example/cover.jpg",
+      "artist": { "name": "Radiohead" },
+      "album": { "name": "Kid A" }
+    }
+  },
+  "service": {
+    "name": "Spotify"
+  }
+}
